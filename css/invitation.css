@@ -1,0 +1,381 @@
+/* =========================================================
+   Sealed Christmas Invitation Screen
+   ========================================================= */
+
+.invitation-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-invitation);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(58px + var(--sat)) calc(20px + var(--sar)) calc(28px + var(--sab)) calc(20px + var(--sal));
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 35%, rgba(87, 60, 130, 0.48) 0%, rgba(36, 22, 63, 0.75) 52%, rgba(16, 13, 37, 0.98) 100%),
+    var(--midnight-purple);
+  overflow: hidden;
+  transition: opacity 0.85s var(--ease-magic), visibility 0.85s ease;
+}
+
+.invitation-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Subtle shimmering background star dots */
+.invitation-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 220, 160, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 84% 18%, rgba(247, 244, 255, 0.75), transparent),
+    radial-gradient(2px 2px at 72% 76%, rgba(233, 201, 135, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 24% 80%, rgba(168, 139, 210, 0.8), transparent),
+    radial-gradient(1px 1px at 42% 12%, rgba(255, 244, 222, 0.9), transparent),
+    radial-gradient(1.6px 1.6px at 60% 30%, rgba(255, 220, 160, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 90% 62%, rgba(247, 244, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 10% 56%, rgba(233, 201, 135, 0.65), transparent);
+  animation: gentleTwinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes gentleTwinkle {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.invitation-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+  gap: clamp(18px, 3.6vh, 30px);
+}
+
+.invitation-crest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--champagne-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.invitation-crest img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.85;
+}
+
+.invitation-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.38rem, 4.8vw, 2.05rem);
+  line-height: 1.32;
+  color: var(--ivory-parchment);
+  text-shadow: 0 2px 24px rgba(255, 220, 160, 0.25);
+  max-width: 24ch;
+}
+
+.invitation-sub {
+  margin: -6px 0 0;
+  font-family: var(--font-festive);
+  font-style: italic;
+  font-size: clamp(0.98rem, 3.2vw, 1.16rem);
+  line-height: 1.5;
+  color: var(--lavender);
+  max-width: 34ch;
+}
+
+/* Envelope Stage (3D perspective) */
+.envelope-btn {
+  position: relative;
+  width: min(320px, 84vw);
+  aspect-ratio: 320 / 214;
+  perspective: 1100px;
+  margin-top: 4px;
+  transition: transform 0.35s var(--ease-magic);
+}
+
+.envelope-btn:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.envelope-btn.is-opening {
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+/* Warm aura behind envelope */
+.envelope-aura {
+  position: absolute;
+  inset: -26px -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 160, 0.28) 0%, rgba(168, 139, 210, 0.14) 45%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: auraBreath 4s ease-in-out infinite;
+}
+
+@keyframes auraBreath {
+  0%, 100% { transform: scale(0.96); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+  box-shadow:
+    0 24px 55px rgba(4, 2, 14, 0.72),
+    0 0 0 1px rgba(233, 201, 135, 0.36);
+}
+
+/* Envelope Back Interior */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #2D1B4E 0%, #1B1033 100%);
+  border: 1px solid rgba(233, 201, 135, 0.5);
+}
+
+/* Inner Rising Parchment Card */
+.envelope-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  bottom: 8%;
+  border-radius: 8px;
+  background:
+    url("../assets/textures/parchment-noise.svg"),
+    linear-gradient(180deg, #FFF8EC 0%, #F4E1BC 100%);
+  border: 1.5px solid #C99D50;
+  box-shadow: 0 8px 26px rgba(10, 5, 24, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 14px;
+  color: var(--ink-plum);
+  transform: translateY(0);
+  transition: transform 0.9s var(--ease-magic) 0.42s, box-shadow 0.8s ease 0.42s;
+  z-index: 2;
+}
+
+.envelope-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(184, 139, 62, 0.45);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.card-kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 3.3vw, 1.15rem);
+  color: var(--ink-plum);
+  margin: 0 0 4px;
+}
+
+.card-spark {
+  font-size: 0.85rem;
+  color: var(--gold-antique);
+  letter-spacing: 0.35em;
+}
+
+.envelope-btn.is-opening .envelope-card {
+  transform: translateY(-66%);
+  box-shadow: 0 18px 46px rgba(255, 220, 160, 0.45);
+}
+
+/* Front Pocket Triangles (drawn with clip-path for crisp edges) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.envelope-pocket::before,
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Left & Right side folds */
+.envelope-pocket::before {
+  background:
+    url("../assets/textures/parchment-noise.svg"),
+    linear-gradient(115deg, #FFF5E2 0%, #ECD7AE 50%, #DFC38E 100%);
+  clip-path: polygon(0 0, 50% 54%, 0 100%, 0 0, 100% 0, 100% 100%, 50% 54%, 100% 0);
+}
+
+/* Bottom center fold */
+.envelope-pocket::after {
+  background:
+    url("../assets/textures/parchment-noise.svg"),
+    linear-gradient(180deg, #E8CFA0 0%, #FBF0D9 50%, #E7CB97 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  filter: drop-shadow(0 -2px 5px rgba(72, 42, 16, 0.16));
+}
+
+/* Gold trim along pocket seam */
+.envelope-trim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top Triangular Flap (3D Hinged) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.72s var(--ease-magic) 0.22s, z-index 0s linear 0.52s;
+  z-index: 4;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-flap-face {
+  position: absolute;
+  inset: 0;
+  background:
+    url("../assets/textures/parchment-noise.svg"),
+    linear-gradient(180deg, #FFF6E6 0%, #EFDBB5 70%, #DEC18A 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 6px 10px rgba(16, 13, 37, 0.35));
+}
+
+.envelope-flap-gold {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope-btn.is-opening .envelope-flap {
+  transform: rotateX(174deg);
+  z-index: 1;
+}
+
+/* Wax Seal Medallion */
+.wax-seal-wrap {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.wax-seal-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 12px rgba(24, 10, 4, 0.45));
+  transition: transform 0.55s var(--ease-magic), opacity 0.48s ease 0.08s;
+}
+
+.wax-seal-left {
+  clip-path: polygon(0 0, 54% 0, 48% 32%, 56% 52%, 46% 74%, 52% 100%, 0 100%);
+}
+
+.wax-seal-right {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 52% 100%, 46% 74%, 56% 52%, 48% 32%);
+}
+
+.envelope-btn:not(.is-opening) .wax-seal-wrap {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.envelope-btn.is-opening .wax-seal-left {
+  transform: translate(-22px, 12px) rotate(-24deg) scale(0.84);
+  opacity: 0;
+}
+
+.envelope-btn.is-opening .wax-seal-right {
+  transform: translate(22px, 14px) rotate(22deg) scale(0.84);
+  opacity: 0;
+}
+
+/* Inner golden light escaping envelope as flap opens */
+.envelope-glow-core {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 180px;
+  height: 130px;
+  transform: translate(-50%, -50%) scale(0.4);
+  background: radial-gradient(circle, rgba(255, 244, 222, 0.95) 0%, rgba(255, 220, 160, 0.65) 42%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.65s ease 0.45s, transform 0.9s var(--ease-magic) 0.45s;
+}
+
+.envelope-btn.is-opening .envelope-glow-core {
+  opacity: 1;
+  transform: translate(-50%, -62%) scale(2.1);
+}
+
+.invitation-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--warm-gold);
+  opacity: 0.9;
+  animation: hintFloat 2.6s ease-in-out infinite;
+  transition: opacity 0.35s ease;
+}
+
+.invitation-screen.is-opening .invitation-hint {
+  opacity: 0;
+}
+
+@keyframes hintFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.78; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}

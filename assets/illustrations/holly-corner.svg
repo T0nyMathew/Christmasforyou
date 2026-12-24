@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="110" height="110">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7AF63"/>
+      <stop offset="50%" stop-color="#A67C37"/>
+      <stop offset="100%" stop-color="#C99E4E"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A6B4D"/>
+      <stop offset="100%" stop-color="#29402C"/>
+    </linearGradient>
+  </defs>
+  <!-- Corner filigree frame -->
+  <path d="M8 98 L8 22 Q8 8 22 8 L98 8" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M15 86 L15 26 Q15 15 26 15 L86 15" fill="none" stroke="url(#gold)" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+  <!-- Corner flourish curl -->
+  <path d="M15 44 C26 42, 32 32, 36 22 C38 17, 46 15, 54 15" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.8"/>
+  <path d="M44 15 C42 26, 32 32, 22 36 C17 38, 15 46, 15 54" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.8"/>
+  <!-- Holly Leaf 1 -->
+  <path d="M26 26 C34 18, 46 16, 56 22 C50 26, 48 31, 50 37 C42 35, 34 38, 28 45 C24 38, 22 32, 26 26 Z" fill="url(#leaf)" stroke="#1E2E20" stroke-width="0.7"/>
+  <path d="M28 28 L50 24" stroke="#769978" stroke-width="0.8" opacity="0.7"/>
+  <!-- Holly Leaf 2 -->
+  <path d="M26 26 C18 34, 16 46, 22 56 C26 50, 31 48, 37 50 C35 42, 38 34, 45 28 C38 24, 32 22, 26 26 Z" fill="url(#leaf)" stroke="#1E2E20" stroke-width="0.7"/>
+  <path d="M28 28 L24 50" stroke="#769978" stroke-width="0.8" opacity="0.7"/>
+  <!-- Holly Berries -->
+  <circle cx="24" cy="24" r="4.2" fill="#8C2233" stroke="#59121E" stroke-width="0.6"/>
+  <circle cx="31" cy="28" r="3.6" fill="#A62A3E" stroke="#59121E" stroke-width="0.6"/>
+  <circle cx="27" cy="33" r="3.4" fill="#7D1C2B" stroke="#59121E" stroke-width="0.6"/>
+  <circle cx="22.8" cy="22.8" r="1.2" fill="#F2BCC4" opacity="0.8"/>
+  <circle cx="29.9" cy="26.9" r="1" fill="#F2BCC4" opacity="0.75"/>
+  <!-- Tiny corner gold star -->
+  <path d="M68 25 L69.4 28.6 L73 30 L69.4 31.4 L68 35 L66.6 31.4 L63 30 L66.6 28.6 Z" fill="#B88E40"/>
+  <path d="M28 68 L29.2 71 L32.2 72.2 L29.2 73.4 L28 76.4 L26.8 73.4 L23.8 72.2 L26.8 71 Z" fill="#B88E40"/>
+</svg>

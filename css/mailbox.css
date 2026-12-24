@@ -1,0 +1,218 @@
+/* =========================================================
+   Decorated Christmas Mailbox & Letter Emergence Stage
+   ========================================================= */
+
+.mailbox-spot {
+  position: absolute;
+  right: clamp(-2px, 1vw, 14px);
+  bottom: 13.5%;
+  width: clamp(78px, 19vw, 106px);
+  z-index: 14;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s var(--ease-spring), filter 0.3s ease;
+}
+
+.mailbox-spot:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.mailbox-spot:active {
+  transform: scale(0.96);
+}
+
+.mailbox-spot svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px rgba(7, 4, 20, 0.7));
+}
+
+.mailbox-spot:not(.is-opened) svg {
+  animation: mailboxAura 4.2s ease-in-out infinite;
+}
+
+@keyframes mailboxAura {
+  0%, 100% { filter: drop-shadow(0 12px 18px rgba(7, 4, 20, 0.7)) drop-shadow(0 0 0 rgba(255, 220, 160, 0)); }
+  50% { filter: drop-shadow(0 12px 20px rgba(7, 4, 20, 0.72)) drop-shadow(0 0 14px rgba(255, 220, 160, 0.4)); }
+}
+
+.mailbox-badge {
+  margin-top: 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(16, 13, 37, 0.8);
+  border: 1px solid rgba(233, 201, 135, 0.5);
+  color: var(--ivory-parchment);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Zoomed Mailbox Opening Modal Stage */
+.mailbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--sat)) calc(18px + var(--sar)) calc(24px + var(--sab)) calc(18px + var(--sal));
+  background: rgba(11, 8, 28, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-magic), visibility 0.4s ease;
+}
+
+.mailbox-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mailbox-modal-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + var(--sat)) calc(14px + var(--sar)) 8px calc(14px + var(--sal));
+}
+
+.mailbox-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.6vw, 1.24rem);
+  color: var(--warm-gold);
+}
+
+.mailbox-stage-box {
+  position: relative;
+  width: min(320px, 86vw);
+  height: 360px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 950px;
+}
+
+.mailbox-big-svg {
+  width: 240px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 22px 38px rgba(4, 2, 14, 0.8));
+}
+
+.mbox-flag {
+  transform-box: fill-box;
+  transform-origin: 18% 92%;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+.mailbox-modal.is-opening .mbox-flag,
+.mailbox-modal.is-letter-out .mbox-flag {
+  transform: rotate(-76deg);
+}
+
+.mbox-door {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.72s var(--ease-magic) 0.25s;
+}
+
+.mailbox-modal.is-opening .mbox-door,
+.mailbox-modal.is-letter-out .mbox-door {
+  transform: perspective(500px) rotateX(108deg);
+}
+
+.mbox-glow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.65s ease 0.45s, transform 0.8s var(--ease-magic) 0.45s;
+}
+
+.mailbox-modal.is-opening .mbox-glow,
+.mailbox-modal.is-letter-out .mbox-glow {
+  opacity: 1;
+  transform: scale(1.38);
+}
+
+/* Emerging Sealed Parchment Letter Button */
+.emerging-letter-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 132px;
+  width: 196px;
+  padding: 16px 14px 14px;
+  border-radius: 10px;
+  background:
+    url("../assets/textures/parchment-noise.svg"),
+    linear-gradient(155deg, #FFF9EE 0%, #F1DFB6 100%);
+  border: 1.5px solid #C89B4C;
+  box-shadow:
+    0 18px 42px rgba(6, 2, 18, 0.68),
+    0 0 28px rgba(255, 220, 160, 0.42);
+  color: var(--ink-plum);
+  text-align: center;
+  transform: translate(-50%, 40px) scale(0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.95s var(--ease-spring) 0.52s, opacity 0.55s ease 0.52s;
+  z-index: 6;
+}
+
+.mailbox-modal.is-letter-out .emerging-letter-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -94px) scale(1);
+}
+
+.mailbox-modal.is-letter-out .emerging-letter-btn:hover {
+  transform: translate(-50%, -100px) scale(1.04);
+}
+
+.emerging-letter-seal {
+  width: 40px;
+  height: 40px;
+  margin: -34px auto 8px;
+  filter: drop-shadow(0 4px 8px rgba(55, 32, 8, 0.4));
+}
+
+.emerging-letter-kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.emerging-letter-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink-plum);
+  margin: 4px 0 6px;
+}
+
+.emerging-letter-cta {
+  font-family: var(--font-festive);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #6B3E62;
+}
+
+.mailbox-hint {
+  margin-top: 16px;
+  font-family: var(--font-festive);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ivory-parchment);
+  text-align: center;
+  min-height: 28px;
+}

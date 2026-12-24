@@ -1,0 +1,187 @@
+/* =========================================================
+   Responsive Tuning: iPhone 16 Portrait/Landscape, Tablet, Desktop
+   ========================================================= */
+
+/* Wider phones & tablets: unveil richer vertical parchment rails */
+@media (min-width: 680px) {
+  .parchment-sheet {
+    padding: 36px 26px 46px;
+  }
+
+  .parchment-layout {
+    grid-template-columns: 54px minmax(0, 1fr) 54px;
+    gap: 14px;
+  }
+
+  .side-rail {
+    padding: 68px 0 54px;
+    border-left: 1px solid rgba(184, 139, 62, 0.24);
+    border-right: 1px solid rgba(184, 139, 62, 0.24);
+    background: linear-gradient(180deg, transparent, rgba(215, 175, 99, 0.06), transparent);
+    border-radius: 6px;
+  }
+
+  .rail-word {
+    display: block;
+  }
+
+  .rail-flake {
+    width: 18px;
+    height: 18px;
+  }
+
+  .letter-body {
+    padding: 32px 18px 18px;
+  }
+
+  .scene-composition {
+    width: min(820px, 96vw);
+  }
+
+  .tree-wrapper {
+    width: clamp(320px, 46vw, 430px);
+    bottom: 12%;
+  }
+
+  .gifts-cluster {
+    width: 404px;
+  }
+
+  .mailbox-spot {
+    right: 6%;
+    bottom: 15%;
+    width: 112px;
+  }
+}
+
+/* Desktop generous spacing */
+@media (min-width: 1024px) {
+  .scene-composition {
+    width: min(980px, 92vw);
+    height: min(76dvh, 690px);
+  }
+
+  .tree-wrapper {
+    width: 440px;
+    bottom: 11%;
+  }
+
+  .gifts-cluster {
+    width: 432px;
+    bottom: 2%;
+  }
+
+  .mailbox-spot {
+    right: 11%;
+    bottom: 16%;
+    width: 120px;
+  }
+
+  .rapunzel-figure {
+    left: 10%;
+    bottom: 17%;
+    width: 104px;
+  }
+
+  .parchment-wrap {
+    width: min(880px, 92vw);
+  }
+
+  .parchment-layout {
+    grid-template-columns: 68px minmax(0, 1fr) 68px;
+    gap: 20px;
+  }
+}
+
+/* Compact iPhone landscape & short height viewports */
+@media (max-height: 540px) and (orientation: landscape) {
+  .scene-stage {
+    padding-top: calc(46px + var(--sat));
+    padding-bottom: calc(44px + var(--sab));
+  }
+
+  .scene-composition {
+    min-height: 250px;
+    height: 82dvh;
+  }
+
+  .tree-wrapper {
+    bottom: 10%;
+    width: 220px;
+  }
+
+  .tree-svg {
+    max-height: 68dvh;
+  }
+
+  .gifts-cluster {
+    bottom: 0;
+    width: 310px;
+    height: 84px;
+  }
+
+  .gift-spot {
+    width: 72px;
+  }
+
+  .mailbox-spot {
+    right: 12%;
+    bottom: 14%;
+    width: 72px;
+  }
+
+  .invitation-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 720px;
+    gap: 16px 28px;
+  }
+
+  .envelope-btn {
+    width: 220px;
+  }
+
+  .gift-stage {
+    height: 58dvh;
+    --box-size: 120px;
+    --box-h: 94px;
+  }
+
+  .poster-frame {
+    max-height: 58dvh;
+  }
+
+  .poster-img {
+    max-height: calc(58dvh - 20px);
+  }
+
+  .letter-body {
+    padding-top: 18px;
+  }
+}
+
+/* Very small phones (<= 360px) */
+@media (max-width: 360px) {
+  .gifts-cluster {
+    width: 96vw;
+  }
+
+  .gift-spot {
+    width: 82px;
+  }
+
+  .mailbox-spot {
+    width: 72px;
+    right: -4px;
+  }
+
+  .parchment-sheet {
+    padding: 24px 8px 30px;
+  }
+
+  .parchment-layout {
+    grid-template-columns: 12px minmax(0, 1fr) 12px;
+    gap: 4px;
+  }
+}

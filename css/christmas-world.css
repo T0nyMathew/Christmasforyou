@@ -1,0 +1,423 @@
+/* =========================================================
+   Enchanted Christmas World Scene
+   Layered sky, moon, distant kingdom, lanterns, tree, lights
+   ========================================================= */
+
+.christmas-world {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sky);
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #0C091F 0%,
+    #181034 24%,
+    #2B1A4B 49%,
+    #4E3477 72%,
+    #2A1C4B 84%,
+    #130D28 100%);
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.1s var(--ease-magic), transform 1.2s var(--ease-magic);
+}
+
+.christmas-world.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Snow & Golden Sparkle Canvas */
+.magic-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+/* Distant Night Layers */
+.world-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.moon-wrap {
+  position: absolute;
+  top: clamp(58px, 11vh, 108px);
+  right: clamp(24px, 12vw, 150px);
+  width: clamp(72px, 16vw, 122px);
+  aspect-ratio: 1;
+}
+
+.moon-halo {
+  position: absolute;
+  inset: -115%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 244, 222, 0.34) 0%,
+    rgba(233, 201, 135, 0.16) 36%,
+    rgba(168, 139, 210, 0.08) 62%,
+    transparent 78%);
+  animation: moonPulse 7s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.moon-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #FFFDF5 0%, #FFF4DE 58%, #E5CE9E 100%);
+  box-shadow:
+    0 0 36px rgba(255, 244, 222, 0.55),
+    inset -8px -8px 18px rgba(173, 146, 102, 0.25);
+}
+
+.moon-disc::before,
+.moon-disc::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(186, 157, 110, 0.18);
+}
+
+.moon-disc::before {
+  width: 22%;
+  height: 22%;
+  top: 26%;
+  right: 22%;
+}
+
+.moon-disc::after {
+  width: 14%;
+  height: 14%;
+  bottom: 24%;
+  left: 28%;
+}
+
+/* Soft drifting mist */
+.night-mist {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 24%;
+  height: 26%;
+  background:
+    radial-gradient(ellipse 46% 55% at 22% 70%, rgba(168, 139, 210, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 78% 60%, rgba(233, 201, 135, 0.09) 0%, transparent 70%);
+  animation: mistDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% { transform: translateX(-2.5%); }
+  100% { transform: translateX(2.5%); }
+}
+
+/* Sky Lantern Layer */
+.lantern-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.sky-lantern {
+  position: absolute;
+  bottom: -60px;
+  width: var(--l-size, 24px);
+  opacity: var(--l-op, 0.85);
+  filter: drop-shadow(0 0 12px rgba(255, 220, 160, 0.55));
+  animation:
+    lanternRise var(--l-dur, 26s) linear var(--l-delay, 0s) infinite,
+    lanternSway var(--l-sway, 5.5s) ease-in-out var(--l-delay, 0s) infinite alternate;
+}
+
+@keyframes lanternRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.86); opacity: 0; }
+  10% { opacity: var(--l-op, 0.85); }
+  85% { opacity: var(--l-op, 0.85); }
+  100% { transform: translate3d(var(--l-drift, 18px), -118vh, 0) scale(1.04); opacity: 0; }
+}
+
+@keyframes lanternSway {
+  0% { margin-left: -8px; }
+  100% { margin-left: 8px; }
+}
+
+/* Distant Hills & Kingdom Silhouette */
+.landscape-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(46vh, 430px);
+  min-height: 250px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Subtle Rapunzel with Short Hair Figure on Far Ridge */
+.rapunzel-figure {
+  position: absolute;
+  left: clamp(6px, 4.5vw, 90px);
+  bottom: clamp(138px, 21vh, 198px);
+  width: clamp(54px, 12vw, 92px);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 14px rgba(255, 220, 160, 0.25));
+}
+
+.rapunzel-figure .figure-lantern-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glowFlicker 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes glowFlicker {
+  0% { opacity: 0.72; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Main Interactive Stage: Tree, EXACTLY 3 Gifts, 1 Mailbox */
+.scene-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scene);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: calc(64px + var(--sat)) calc(8px + var(--sar)) calc(68px + var(--sab)) calc(8px + var(--sal));
+  pointer-events: none;
+}
+
+.scene-composition {
+  position: relative;
+  width: min(760px, 100%);
+  height: min(74dvh, 660px);
+  min-height: 410px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Centerpiece Christmas Tree */
+.tree-wrapper {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  width: clamp(275px, 68vw, 415px);
+  max-height: 86%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 18px 28px rgba(8, 4, 22, 0.65));
+}
+
+.tree-svg {
+  width: 100%;
+  height: auto;
+  max-height: min(63dvh, 520px);
+  overflow: visible;
+}
+
+/* Star Topper Aura */
+.star-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starGlow 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+  0% { transform: scale(0.92); opacity: 0.72; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+
+/* RGB Christmas Lights — Gentle Twinkle, Zero Strobing */
+.rgb-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulbTwinkle var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.rgb-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: haloTwinkle var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 1; }
+}
+
+@keyframes haloTwinkle {
+  0%, 100% { opacity: 0.14; transform: scale(0.75); }
+  50% { opacity: 0.62; transform: scale(1.22); }
+}
+
+/* Interactive Gift Row — EXACTLY THREE GIFTS */
+.gifts-cluster {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  width: min(372px, 94vw);
+  height: 120px;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.gift-spot {
+  position: absolute;
+  pointer-events: auto;
+  width: clamp(86px, 24vw, 114px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  padding: 2px;
+  transition: transform 0.3s var(--ease-spring), filter 0.3s ease;
+}
+
+.gift-spot:hover {
+  transform: translateY(-6px) scale(1.045);
+}
+
+.gift-spot:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.gift-spot[data-gift-id="gift-1"] {
+  left: 0;
+  bottom: 8px;
+}
+
+.gift-spot[data-gift-id="gift-2"] {
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.gift-spot[data-gift-id="gift-2"]:hover {
+  transform: translateX(-50%) translateY(-6px) scale(1.045);
+}
+
+.gift-spot[data-gift-id="gift-2"]:active {
+  transform: translateX(-50%) translateY(-1px) scale(0.97);
+}
+
+.gift-spot[data-gift-id="gift-3"] {
+  right: 0;
+  bottom: 10px;
+}
+
+.gift-spot svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 16px rgba(7, 4, 20, 0.65));
+}
+
+.gift-spot:not(.is-opened) svg {
+  animation: giftShimmer 3.8s ease-in-out var(--g-delay, 0s) infinite;
+}
+
+@keyframes giftShimmer {
+  0%, 100% { filter: drop-shadow(0 10px 16px rgba(7, 4, 20, 0.65)) drop-shadow(0 0 0 rgba(255, 220, 160, 0)); }
+  50% { filter: drop-shadow(0 10px 18px rgba(7, 4, 20, 0.68)) drop-shadow(0 0 14px rgba(255, 220, 160, 0.42)); }
+}
+
+.gift-tag {
+  margin-top: -4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(16, 13, 37, 0.78);
+  border: 1px solid rgba(233, 201, 135, 0.45);
+  color: var(--ivory-parchment);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.gift-spot.is-opened .gift-tag {
+  border-color: rgba(168, 139, 210, 0.6);
+  color: var(--warm-gold);
+}
+
+/* Quiet Bottom Progress Bar */
+.world-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));
+  pointer-events: none;
+}
+
+.progress-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(16, 13, 37, 0.76);
+  border: 1px solid rgba(233, 201, 135, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--snow-white);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 24px rgba(5, 2, 16, 0.55);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s var(--ease-magic), transform 0.8s var(--ease-magic);
+}
+
+.progress-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.progress-dot-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.4px solid var(--champagne-gold);
+  background: transparent;
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.progress-dot.is-done {
+  background: var(--warm-gold);
+  box-shadow: 0 0 8px rgba(255, 220, 160, 0.85);
+  transform: scale(1.1);
+}
+
+.progress-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(233, 201, 135, 0.3);
+}
